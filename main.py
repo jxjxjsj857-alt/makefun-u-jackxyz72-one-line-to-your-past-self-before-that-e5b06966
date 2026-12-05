@@ -2,7 +2,8 @@
 """One Line to Your Past Self Before That Trade.
 
 make.fun bounty u-jackxyz72-one-line-to-your-past-self-before-that-e5b06966.
-Writes exactly one line (135 characters) to /output/entry.txt.
+Writes exactly one line (135 characters) to entry.txt under
+MAKEFUN_OUTPUT_DIR, or /output when that is unset.
 Stdlib only, deterministic, no input, no network.
 """
 
@@ -11,7 +12,8 @@ import os
 LINE = "Don't open that 50x SOL long at $240 \u2014 nine minutes from now you'll be $3,800 poorer, refreshing the chart like it owes you an apology."
 
 MAX_CHARS = 280
-OUT_PATH = "/output/entry.txt"
+# The grader may point output elsewhere; default stays /output.
+OUT_PATH = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt")
 
 
 def main() -> None:
